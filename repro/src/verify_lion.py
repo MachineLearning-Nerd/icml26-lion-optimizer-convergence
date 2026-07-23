@@ -113,11 +113,13 @@ print("  wrote outputs/verdict.json")
 # committed evidence pack is checked before regeneration, then both
 # theorem-faithful routes below run additively and fail closed.
 import committed_evidence_check
+import release_validation
 import proof_audit
 import empirical_scaling
 import cumulative_evidence
 
 committed_evidence_check.main()
+release_validation.main()
 proof_audit.main()
 empirical_scaling.main()
 cumulative_evidence.main()
