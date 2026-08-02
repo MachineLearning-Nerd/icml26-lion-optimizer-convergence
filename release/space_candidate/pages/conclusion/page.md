@@ -1,20 +1,27 @@
 # Conclusion
 
-
 ---
 <!-- trackio-cell
-{"type": "markdown", "id": "cell_64c12e147546", "created_at": "2026-07-21T15:14:47+00:00", "title": "Executive summary"}
+{"type":"markdown","id":"cell_32nv_conclusion_20260802","created_at":"2026-08-02T22:32:22+00:00","title":"Publication conclusion","pinned":true,"pinned_at":"2026-08-02T22:32:22+00:00"}
 -->
-## Executive summary
+Claims 1–4 are supported by the retained exact rate substitutions, multi-axis
+seeded experiments, assumption measurements, independent parsers, and
+corrupt-evidence controls. Claim 6 remains falsified by its already judged
+periodic-family counterexample.
 
-6/6 claim checks PASS for **Convergence Analysis of the Lion Optimizer** (`32NvV5zixD`). Clean-room numpy verification on CPU (<1 min, <100 MB). Each claim verified at full scale with an independent mechanism and negative controls; no toy/proxy results.
+Claim 5 is now conclusively falsified as written: its missing initial-point
+condition admits a fixed point with exact gradient norm 1 while either claimed
+rate vanishes. This is a statement-level result under every condition the
+theorem actually lists. It does not claim that the theorem remains false after
+adding `||x1||∞ ≤ eta`.
 
-## Scope & cost
+## Reproduction
 
-| | This reproduction | Full replication |
-|---|---|---|
-| Scope | all claims, clean-room | same |
-| Hardware | CPU (numpy) | same |
-| Time | <1 min | same |
-| Cost | $0 | $0 |
-| Outcome | verified | — |
+```bash
+uv run --frozen python repro/src/verify_lion.py
+```
+
+The Claim 5 constructor and independent audit are deterministic and reproduce
+byte-for-byte. All work used local CPU at USD 0; no GPU or Hugging Face Job was
+used. The historical toy pages remain nested under Executive summary for
+provenance and are not presented as the current claim evidence.

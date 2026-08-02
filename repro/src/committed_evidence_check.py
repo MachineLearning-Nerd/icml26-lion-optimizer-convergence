@@ -33,7 +33,7 @@ def main() -> None:
         raise RuntimeError(f"committed evidence hash mismatch: {mismatches[:5]}")
 
     final = _load(ARTIFACT_ROOT / "final_verdict.json")
-    expected_verdicts = ["VERIFIED"] * 5 + ["FALSIFIED"]
+    expected_verdicts = ["VERIFIED"] * 4 + ["FALSIFIED"] * 2
     observed_verdicts = [row["verdict"] for row in final["results"]]
     if (
         final.get("schema") != "lion-cumulative-verdict-v1"
@@ -91,6 +91,14 @@ def main() -> None:
 
     if raw_rows != 1776:
         raise RuntimeError(f"expected 1776 empirical rows, found {raw_rows}")
+    claim5 = ARTIFACT_ROOT / "claim_5"
+    for name in ("theorem5_counterexample.json", "theorem5_independent_check.json"):
+        if not (claim5 / name).is_file():
+            raise RuntimeError(f"claim 5 missing {name}")
+    if _load(claim5 / "theorem5_counterexample.json").get("verdict") != "FALSIFIED":
+        raise RuntimeError("claim 5 exact counterexample failed")
+    if not _load(claim5 / "theorem5_independent_check.json").get("passed"):
+        raise RuntimeError("claim 5 independent counterexample check failed")
 
     result = {
         "schema": "lion-committed-evidence-check-v1",

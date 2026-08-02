@@ -521,6 +521,12 @@ def write_artifacts(raw: dict, verdict: dict, independent: dict, neg: dict, elap
     }
     for claim, contract in CLAIMS.items():
         d = ARTIFACT_ROOT / f"claim_{claim}"
+        theorem5_note = (
+            "\n- Statement defect: Theorem 5 omits `||x1||_infinity <= eta`, "
+            "although Lemma 1 and Appendix F use it to control weight decay.\n"
+            if claim == 5
+            else ""
+        )
         _write_json(d / "claim_contract.json", contract)
         _write_text(
             d / "source_audit.md",
@@ -534,6 +540,7 @@ def write_artifacts(raw: dict, verdict: dict, independent: dict, neg: dict, elap
 - Exact assumptions: {", ".join(contract['assumptions'])}
 - Exact schedule: `{json.dumps(contract['schedule'], sort_keys=True)}`
 - Quantifier reading: {contract['quantifiers']}
+{theorem5_note}
 
 No nearby empirical or convergence-only proxy is substituted for the displayed
 expected time-average norm.
@@ -547,6 +554,7 @@ Route A uses exact rational exponent arithmetic on the paper's final displayed
 bound, exhaustive scalar sign checks, multi-dimensional norm checks, a global
 smoothness check on the noncoercive periodic family, and an independent JSON
 checker. Claim 6 additionally uses a constructive asymptotic counterexample.
+{"For Claim 5 this route supports only the repaired statement that adds ||x1||_infinity <= eta; the literal theorem is evaluated by theorem5_counterexample.json." if claim == 5 else ""}
 """,
         )
         _write_json(d / "raw_proof_audit.json", raw["proof_rates"][str(claim)])
@@ -563,7 +571,11 @@ checker. Claim 6 additionally uses a constructive asymptotic counterexample.
         _write_text(
             d / "limitations_proof.md",
             (
-                "Route A audits the stated proof and exact asymptotic contract; "
+                "For Claim 5, the exponent audit is conditional on the initial-point "
+                "hypothesis used by the proof but omitted from the statement; the "
+                "literal theorem is handled by the exact counterexample."
+                if claim == 5
+                else "Route A audits the stated proof and exact asymptotic contract; "
                 "Claims 1–5 remain analytically supported rather than final VERIFIED "
                 "until the independent empirical route is merged. Claim 6 is a "
                 "statement-level falsification of the displayed l1 norm, not a claim "
@@ -572,11 +584,13 @@ checker. Claim 6 additionally uses a constructive asymptotic counterexample.
         )
         _write_text(
             d / "EVAL.proof.md",
-            f"""# Claim {claim} evaluation
+            f"""# Claim {claim} proof-route evaluation
 
-Verdict: **{verdict['statuses'][str(claim)]}**
+Route status: **{verdict['statuses'][str(claim)]}**
 
 {verdict['reasons'][str(claim)]}
+
+{"This is conditional support for a repaired Theorem 5. The literal statement is falsified separately because it omits the initial-point condition." if claim == 5 else ""}
 
 Negative controls: {"PASS" if neg["passed"] else "FAIL"}.
 Independent checker: {"PASS" if independent["passed"] else "FAIL"}.

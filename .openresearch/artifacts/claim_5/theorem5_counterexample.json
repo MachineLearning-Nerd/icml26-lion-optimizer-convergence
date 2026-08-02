@@ -1,0 +1,653 @@
+{
+  "assumption_audit": {
+    "beta2_squared_le_beta1_le_sqrt_beta2": true,
+    "independent_worker_compressors": true,
+    "initial_gap_at_most_delta_f": true,
+    "lambda_at_allowed_upper_bound": true,
+    "noise_variance_at_most_sigma_squared": true,
+    "objective_lower_bounded": true,
+    "per_worker_L_smooth": true,
+    "stochastic_gradient_infinity_norm_at_most_G": true,
+    "unbiased_stochastic_gradient": true
+  },
+  "asymptotic_sequences": {
+    "measured_lhs": "(1/T) sum_t E|grad f(x_t)| = 1",
+    "schedule_a": "n=T^2=k^4; claimed rate=1/k+1/k^2 -> 0",
+    "schedule_b": "n=T=k^2; claimed rate=2/k -> 0"
+  },
+  "checks": {
+    "both_learning_rate_schedules_covered": true,
+    "fixed_point_exact": true,
+    "gradient_l1_exactly_one": true,
+    "passed": true,
+    "ratios_strictly_increase_per_schedule": true
+  },
+  "family": {
+    "G": 1,
+    "L": 1,
+    "T": "k^2",
+    "beta1": "1/2",
+    "beta2": "1/2",
+    "compressors": "S_1(1)=1 deterministically on every worker; server sign(1)=1",
+    "delta_f": 1,
+    "dimension": 1,
+    "eta": "(4k+3)pi/(4k^2)",
+    "gradient": "sin(x)",
+    "invariant": "x_{t+1}=(1-1/(2T))x_t-eta=x_t and sin(x_t)=1",
+    "lambda": "2/((4k+3)pi)=1/(2 eta T)",
+    "objective_each_worker": "f_j(x)=1-cos(x)",
+    "sigma": 0,
+    "x1": "-(4k+3)pi/2"
+  },
+  "literal_claim": "Theorem 5 gives both stated expected l1 convergence rates.",
+  "negative_controls": {
+    "adding_omitted_x1_infinity_le_eta_rejects_family": true,
+    "passed": true,
+    "setting_lambda_to_zero_breaks_fixed_point": true,
+    "setting_n_to_one_removes_vanishing_rhs": true
+  },
+  "omitted_condition": {
+    "condition": "||x1||_infinity <= eta",
+    "evidence": "Required by Lemma 1 and used to absorb the weight-decay term in Appendix F, but absent from Theorem 5's listed assumptions and parameter conditions."
+  },
+  "paper": {
+    "arxiv": "2508.12327v1",
+    "proof_anchor": "majorvote",
+    "source_sha256": "cca5c0649acd36faff8eb63857d25811b009c6ad9ffa4b8810ae65e27b625688",
+    "source_url": "https://export.arxiv.org/e-print/2508.12327",
+    "theorem_anchor": "thm5"
+  },
+  "rows": [
+    {
+      "T": 4,
+      "claimed_rate_without_constant": {
+        "denominator": 4,
+        "numerator": 3
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 16,
+        "numerator": 11
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 8,
+        "numerator": 11
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 2,
+      "lambda_times_pi": {
+        "denominator": 11,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 3,
+        "numerator": 4
+      },
+      "n": 16,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~T^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -11
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -11
+      }
+    },
+    {
+      "T": 16,
+      "claimed_rate_without_constant": {
+        "denominator": 16,
+        "numerator": 5
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 32,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 64,
+        "numerator": 19
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 16,
+        "numerator": 19
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 4,
+      "lambda_times_pi": {
+        "denominator": 19,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 5,
+        "numerator": 16
+      },
+      "n": 256,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~T^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -19
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -19
+      }
+    },
+    {
+      "T": 64,
+      "claimed_rate_without_constant": {
+        "denominator": 64,
+        "numerator": 9
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 256,
+        "numerator": 35
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 32,
+        "numerator": 35
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 8,
+      "lambda_times_pi": {
+        "denominator": 35,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 9,
+        "numerator": 64
+      },
+      "n": 4096,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~T^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -35
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -35
+      }
+    },
+    {
+      "T": 256,
+      "claimed_rate_without_constant": {
+        "denominator": 256,
+        "numerator": 17
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 512,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 1024,
+        "numerator": 67
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 64,
+        "numerator": 67
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 16,
+      "lambda_times_pi": {
+        "denominator": 67,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 17,
+        "numerator": 256
+      },
+      "n": 65536,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~T^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -67
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -67
+      }
+    },
+    {
+      "T": 1024,
+      "claimed_rate_without_constant": {
+        "denominator": 1024,
+        "numerator": 33
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 2048,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 4096,
+        "numerator": 131
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 128,
+        "numerator": 131
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 32,
+      "lambda_times_pi": {
+        "denominator": 131,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 33,
+        "numerator": 1024
+      },
+      "n": 1048576,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~T^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -131
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -131
+      }
+    },
+    {
+      "T": 4096,
+      "claimed_rate_without_constant": {
+        "denominator": 4096,
+        "numerator": 65
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 8192,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 16384,
+        "numerator": 259
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 256,
+        "numerator": 259
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 64,
+      "lambda_times_pi": {
+        "denominator": 259,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 65,
+        "numerator": 4096
+      },
+      "n": 16777216,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~T^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -259
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -259
+      }
+    },
+    {
+      "T": 4,
+      "claimed_rate_without_constant": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 16,
+        "numerator": 11
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 8,
+        "numerator": 11
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 2,
+      "lambda_times_pi": {
+        "denominator": 11,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "n": 4,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~n^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -11
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -11
+      }
+    },
+    {
+      "T": 16,
+      "claimed_rate_without_constant": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 32,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 64,
+        "numerator": 19
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 16,
+        "numerator": 19
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 4,
+      "lambda_times_pi": {
+        "denominator": 19,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "n": 16,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~n^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -19
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -19
+      }
+    },
+    {
+      "T": 64,
+      "claimed_rate_without_constant": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 256,
+        "numerator": 35
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 32,
+        "numerator": 35
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 8,
+      "lambda_times_pi": {
+        "denominator": 35,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 1,
+        "numerator": 4
+      },
+      "n": 64,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~n^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -35
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -35
+      }
+    },
+    {
+      "T": 256,
+      "claimed_rate_without_constant": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 512,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 1024,
+        "numerator": 67
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 64,
+        "numerator": 67
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 16,
+      "lambda_times_pi": {
+        "denominator": 67,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 1,
+        "numerator": 8
+      },
+      "n": 256,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~n^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -67
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -67
+      }
+    },
+    {
+      "T": 1024,
+      "claimed_rate_without_constant": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 2048,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 4096,
+        "numerator": 131
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 128,
+        "numerator": 131
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 32,
+      "lambda_times_pi": {
+        "denominator": 131,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 1,
+        "numerator": 16
+      },
+      "n": 1024,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~n^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -131
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -131
+      }
+    },
+    {
+      "T": 4096,
+      "claimed_rate_without_constant": {
+        "denominator": 32,
+        "numerator": 1
+      },
+      "d": 1,
+      "eta_lambda": {
+        "denominator": 8192,
+        "numerator": 1
+      },
+      "eta_over_pi": {
+        "denominator": 16384,
+        "numerator": 259
+      },
+      "eta_schedule_multiplier": {
+        "denominator": 256,
+        "numerator": 259
+      },
+      "fixed_point_exact": true,
+      "gradient_l1": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "k": 64,
+      "lambda_times_pi": {
+        "denominator": 259,
+        "numerator": 2
+      },
+      "lhs_to_rate_ratio": {
+        "denominator": 1,
+        "numerator": 32
+      },
+      "n": 4096,
+      "objective_gap": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "phase_mod_2pi": "-3*pi/2",
+      "schedule": "eta~n^-1/2",
+      "x1_over_pi": {
+        "denominator": 2,
+        "numerator": -259
+      },
+      "x2_over_pi": {
+        "denominator": 2,
+        "numerator": -259
+      }
+    }
+  ],
+  "schema": "theorem5-exact-counterexample-v1",
+  "scope": "Falsifies Theorem 5 as written. It does not dispute a repaired theorem that adds ||x1||_infinity <= eta.",
+  "verdict": "FALSIFIED"
+}

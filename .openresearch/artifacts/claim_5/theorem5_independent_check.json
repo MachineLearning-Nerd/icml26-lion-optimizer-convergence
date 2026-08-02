@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "exact fixed-point identity",
+    "both exact schedule substitutions",
+    "both vanishing claimed rates",
+    "strictly diverging lhs/rate ratios",
+    "complete listed-assumption contract",
+    "pinned paper-source hash"
+  ],
+  "failures": [],
+  "implementation": "Independent standard-library parser; imports no counterexample implementation.",
+  "passed": true,
+  "rows_recomputed": 12,
+  "schema": "theorem5-independent-check-v1"
+}

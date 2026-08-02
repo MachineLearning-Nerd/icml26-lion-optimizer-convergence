@@ -10,4 +10,8 @@ The first iterate yields
 
 Dividing by the claimed `d^(1/4)T^(-1/4)` rate gives at least `0.5T^(1/4)`, which diverges. Exact finite ratios rise from `1.188` at `T=2` to `2.828` at `T=64`; the fitted exponent is `0.25027`.
 
-This does not reject a suitably weakened ℓ2 statement. Evidence: `evidence/claim_6/`.
+This does not reject a suitably weakened ℓ2 statement. Evidence:
+[source/norm audit](https://huggingface.co/spaces/DineshAI/32NvV5zixD/blob/main/evidence/claim_6/source_audit.md),
+[exact counterexample](https://huggingface.co/spaces/DineshAI/32NvV5zixD/blob/main/evidence/claim_6/raw_counterexample.json),
+[independent check](https://huggingface.co/spaces/DineshAI/32NvV5zixD/blob/main/evidence/claim_6/independent_proof_checker_output.json), and
+[norm-mutation control](https://huggingface.co/spaces/DineshAI/32NvV5zixD/blob/main/evidence/claim_6/negative_control_proof_output.json).

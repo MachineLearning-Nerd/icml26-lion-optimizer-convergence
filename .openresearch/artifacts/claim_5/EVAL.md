@@ -1,9 +1,9 @@
 # Claim 5 final evaluation
 
-Verdict: **VERIFIED**
+Verdict: **FALSIFIED**
 
-Exact proof-rate substitution plus a 1,776-row cumulative multi-axis suite with fitted exponents and measured assumptions.
+Theorem 5 omits ||x1||_infinity <= eta although Appendix F uses it. An exact deterministic periodic family satisfies every listed assumption and keeps the l1 gradient at 1 while both claimed right-hand sides vanish.
 
-Git SHA: `593fd120fa4f2ff3a68ded26d945ea967bd7b604`
+Git SHA: `91a1fd0867cae02689fe64fda3d8764129756705`
 Fixed command: `uv run --frozen python repro/src/verify_lion.py`
-Cumulative CPU runtime before packaging: `0.002023` seconds
+Cumulative CPU runtime before packaging: `0.001216` seconds

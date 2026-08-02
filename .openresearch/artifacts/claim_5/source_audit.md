@@ -8,6 +8,8 @@
 - Exact assumptions: ass:1+, ass:3+, ass0+, bg1
 - Exact schedule: `{"beta1": "beta2^2 <= beta1 <= sqrt(beta2)", "beta2": "1/2", "eta_a": "O(T^(-1/2)d^(-1/2))", "eta_b": "O(n^(-1/2))", "lambda": "<= 1/(2 eta T)"}`
 - Quantifier reading: For bounded per-node stochastic gradients and independent unbiased upload signs, either learning-rate choice gives its displayed expected l1 bound.
+- Statement defect: Theorem 5 omits `||x1||_infinity <= eta`, although
+  Lemma 1 and Appendix F use it to control the weight-decay term.
 
 No nearby empirical or convergence-only proxy is substituted for the displayed
 expected time-average norm.

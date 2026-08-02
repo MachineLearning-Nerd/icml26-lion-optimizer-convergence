@@ -15,7 +15,7 @@ ARTIFACT_ROOT = ROOT / ".openresearch" / "artifacts"
 ALLOWLIST = RELEASE / "hf_upload_allowlist.txt"
 UPLOAD_MANIFEST = RELEASE / "hf_upload_manifest.sha256"
 PROTECTED_MANIFEST = RELEASE / "protected-judged-manifest.sha256"
-ALLOWED_VERDICTS = ["VERIFIED"] * 5 + ["FALSIFIED"]
+ALLOWED_VERDICTS = ["VERIFIED"] * 4 + ["FALSIFIED"] * 2
 
 SECRET_PATTERNS = (
     re.compile(r"hf_[A-Za-z0-9]{20,}"),
@@ -75,7 +75,31 @@ def main() -> None:
     if not old_paths <= future_paths:
         raise RuntimeError("protected judged file set is not a subset")
 
-    intentionally_changed = {"logbook.json"}
+    intentionally_changed = old_paths & set(remote_paths)
+    expected_changed = {
+        "logbook.json",
+        "pages/claim-1/page.md",
+        "pages/claim-2/page.md",
+        "pages/claim-3/page.md",
+        "pages/claim-4/page.md",
+        "pages/claim-5/page.md",
+        "pages/claim-6/page.md",
+        "pages/conclusion/page.md",
+        "pages/index.md",
+        "pages/overview/page.md",
+        "pages/rigorous-evidence/page.md",
+        "evidence/claim_5/EVAL.md",
+        "evidence/claim_5/EVAL.proof.md",
+        "evidence/claim_5/final_verdict.json",
+        "evidence/claim_5/limitations.md",
+        "evidence/claim_5/limitations_proof.md",
+        "evidence/claim_5/method.md",
+        "evidence/claim_5/method_proof.md",
+        "evidence/claim_5/source_audit.md",
+        "evidence/final_verdict.json",
+    }
+    if intentionally_changed != expected_changed:
+        raise RuntimeError("unexpected protected path in scoped upload")
     local_old_text = {
         str(path.relative_to(SPACE))
         for path in SPACE.rglob("*")
@@ -112,14 +136,24 @@ def main() -> None:
             prefix + "independent_proof_checker_output.json",
             prefix + "negative_control_proof_output.json",
         }
-        if not required <= set(remote_paths):
-            raise RuntimeError(f"claim {claim} missing upload evidence")
+        if not required <= future_paths:
+            raise RuntimeError(f"claim {claim} missing future evidence")
+    claim5_counterexample_files = {
+        "evidence/claim_5/theorem5_counterexample.json",
+        "evidence/claim_5/theorem5_independent_check.json",
+        "evidence/claim_5/counterexample_command.txt",
+        "evidence/claim_5/counterexample_manifest.sha256",
+        "repro/src/theorem5_counterexample.py",
+        "repro/src/check_theorem5_counterexample.py",
+    }
+    if not claim5_counterexample_files <= future_paths:
+        raise RuntimeError("claim 5 missing exact counterexample evidence")
 
     result = {
         "schema": "lion-protected-release-check-v1",
         "passed": True,
         "space_id": "DineshAI/32NvV5zixD",
-        "protected_revision": "18c02b05d9b22408040b48f039a35274c1b06d6a",
+        "protected_revision": "b608880d55fda7410254110361b368172a0917f8",
         "protected_file_count": len(old_paths),
         "protected_file_set_is_subset": True,
         "protected_text_hashes_preserved": len(preserved_hashes),

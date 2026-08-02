@@ -47,10 +47,33 @@ def _sha(path: Path) -> str:
 def _claim_result(claim: int) -> dict:
     d = ARTIFACT_ROOT / f"claim_{claim}"
     contract = _read_json(d / "claim_contract.json")
+    if claim == 5:
+        counterexample = _read_json(d / "theorem5_counterexample.json")
+        independent = _read_json(d / "theorem5_independent_check.json")
+        falsified = (
+            counterexample["verdict"] == "FALSIFIED"
+            and counterexample["checks"]["passed"]
+            and counterexample["negative_controls"]["passed"]
+            and independent["passed"]
+        )
+        return {
+            "claim": claim,
+            "verdict": "FALSIFIED" if falsified else "BLOCKED",
+            "contract_anchor": contract["anchor"],
+            "valid_counterexample": counterexample["checks"]["passed"],
+            "independent_counterexample_check": independent["passed"],
+            "negative_controls": counterexample["negative_controls"]["passed"],
+            "basis": (
+                "Theorem 5 omits ||x1||_infinity <= eta although Appendix F "
+                "uses it. An exact deterministic periodic family satisfies every "
+                "listed assumption and keeps the l1 gradient at 1 while both "
+                "claimed right-hand sides vanish."
+            ),
+        }
     proof = _read_json(d / "verifier_output.json")
     independent_proof = _read_json(d / "independent_proof_checker_output.json")
     negative_proof = _read_json(d / "negative_control_proof_output.json")
-    if claim <= 5:
+    if claim <= 4:
         empirical = _read_json(d / "empirical_summary.json")
         independent_empirical = _read_json(d / "independent_empirical_checker_output.json")
         negative_empirical = _read_json(d / "negative_control_empirical_output.json")
@@ -108,23 +131,36 @@ def _write_final_claim_files(results: list[dict], runtime: float) -> None:
         claim = result["claim"]
         d = ARTIFACT_ROOT / f"claim_{claim}"
         _write_json(d / "final_verdict.json", result)
-        _write_text(
-            d / "method.md",
-            f"""# Cumulative method — Claim {claim}
+        if claim == 5:
+            method = """# Cumulative method — Claim 5
+
+The fixed command constructs two exact asymptotic sequences for Theorem 5,
+using rational arithmetic after symbolic cancellation of pi. A separately
+implemented parser recomputes every fixed-point identity, schedule, rate, and
+ratio. Controls add the omitted initial condition, set lambda to zero, and set
+n to one; each must reject the corresponding contradiction.
+"""
+        else:
+            method = f"""# Cumulative method — Claim {claim}
 
 The fixed command first reruns the judged D=10 control, then Route A's exact
 source/proof contract and Route B's multi-axis stochastic scaling suite.
 Independent checkers read the generated machine evidence separately, and
 corrupted-rate plus assumption-violation controls must be rejected.
-""",
-        )
+"""
+        _write_text(d / "method.md", method)
         _write_text(
             d / "limitations.md",
             (
-                "The empirical family is not itself a proof of a universal theorem; "
-                "the final decision therefore requires agreement with the exact "
-                "proof audit. Claim 6 falsifies only the displayed l1 statement; "
-                "it does not falsify the weaker l2 result actually derived."
+                "Claim 5 falsifies Theorem 5 only as written; adding "
+                "||x1||_infinity <= eta excludes its counterexample. Claim 6 "
+                "falsifies only the displayed l1 statement, not the weaker l2 "
+                "result actually derived."
+                if claim == 5
+                else "The empirical family is not itself a proof of a universal theorem; "
+                "the final decision therefore requires agreement with the exact proof "
+                "audit. Claim 6 falsifies only the displayed l1 statement; it does not "
+                "falsify the weaker l2 result actually derived."
             ),
         )
         _write_text(
@@ -167,7 +203,11 @@ def _bundle() -> tuple[dict, str]:
 def main() -> None:
     started = time.perf_counter()
     results = [_claim_result(i) for i in range(1, 7)]
-    passed = all(r["verdict"] == "VERIFIED" for r in results[:5]) and results[5]["verdict"] == "FALSIFIED"
+    passed = (
+        all(r["verdict"] == "VERIFIED" for r in results[:4])
+        and results[4]["verdict"] == "FALSIFIED"
+        and results[5]["verdict"] == "FALSIFIED"
+    )
     runtime = time.perf_counter() - started
     _write_final_claim_files(results, runtime)
 

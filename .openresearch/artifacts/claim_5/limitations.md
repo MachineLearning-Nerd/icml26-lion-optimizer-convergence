@@ -1,1 +1,1 @@
-The empirical family is not itself a proof of a universal theorem; the final decision therefore requires agreement with the exact proof audit. Claim 6 falsifies only the displayed l1 statement; it does not falsify the weaker l2 result actually derived.
+Claim 5 falsifies Theorem 5 only as written; adding ||x1||_infinity <= eta excludes its counterexample. Claim 6 falsifies only the displayed l1 statement, not the weaker l2 result actually derived.

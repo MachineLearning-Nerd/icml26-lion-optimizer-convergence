@@ -1,6 +1,7 @@
 # Cumulative method — Claim 5
 
-The fixed command first reruns the judged D=10 control, then Route A's exact
-source/proof contract and Route B's multi-axis stochastic scaling suite.
-Independent checkers read the generated machine evidence separately, and
-corrupted-rate plus assumption-violation controls must be rejected.
+The fixed command constructs two exact asymptotic sequences for Theorem 5,
+using rational arithmetic after symbolic cancellation of pi. A separately
+implemented parser recomputes every fixed-point identity, schedule, rate, and
+ratio. Controls add the omitted initial condition, set lambda to zero, and set
+n to one; each must reject the corresponding contradiction.
