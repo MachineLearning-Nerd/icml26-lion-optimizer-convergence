@@ -1,10 +1,10 @@
 # Lion’s convergence theorems under a claim-by-claim microscope
 
-![Six final evidence verdicts: Claims 1–5 verified and Claim 6 falsified](images/headline-verdicts.svg)
+![Six final evidence verdicts: Claims 1–4 verified and Claims 5–6 falsified](images/headline-verdicts.svg)
 
-**Figure 1 — Headline evidence.** The old live score remains 6/12. The new result is an evidence-based forecast only: five exact theorem contracts are verified, while the sixth is falsified under its own assumptions.
+**Figure 1 — Headline evidence.** The old live score remains 6/12. The new result is a mixed evidence result: four theorem contracts are verified within the audited scope, while Claims 5 and 6 are falsified as written.
 
-The central question is simple: do the paper’s Lion variants attain the dimension-, node-, and horizon-dependent rates stated in Theorems 1–5 and 7? The earlier reproduction could not answer that question. It ran one `d=10` quadratic and mostly checked whether optimization moved downhill. This campaign instead treats each displayed theorem as a quantified software contract.
+The central question is simple: do the paper’s Lion variants attain the dimension-, node-, and horizon-dependent rates stated in Theorems 1–7? The earlier reproduction could not answer that question. It ran one `d=10` quadratic and mostly checked whether optimization moved downhill. This campaign instead treats each displayed theorem as a quantified software contract.
 
 ## What was tested
 
@@ -14,7 +14,7 @@ The paper studies the time-average stationarity measure
 \frac{1}{T}\sum_{t=1}^{T}\mathbb{E}\left[\|\nabla f(x_t)\|_1\right].
 \]
 
-Claims 1–5 were tested in two independent ways: exact symbolic substitution into the paper’s final inequalities, and a stochastic multi-axis experiment using the paper’s schedules on globally smooth, lower-bounded, noncoercive periodic objectives. Claim 6 required a different outcome: the stated ℓ1 rate is contradicted by a family that satisfies every theorem assumption.
+Claims 1–4 were tested in two independent ways: exact symbolic substitution into the paper’s final inequalities, and a stochastic multi-axis experiment using the paper’s schedules on globally smooth, lower-bounded, noncoercive periodic objectives. Claims 5 and 6 required a different outcome: each displayed statement has an assumption-satisfying counterexample or source-contract mismatch.
 
 | Claim | Paper statement tested | Observed evidence | Final evidence verdict |
 | --- | --- | --- | --- |
@@ -22,8 +22,8 @@ Claims 1–5 were tested in two independent ways: exact symbolic substitution in
 | 2 | STORM `O(d^(1/2) T^(-1/3))` | slopes `-0.386` to `-0.379`; ratio `0.162–0.191` | VERIFIED |
 | 3 | Distributed `O(d^(1/2)(nT)^(-1/4))` | slopes `-0.265` to `-0.254` across `n=2,4,8` | VERIFIED |
 | 4 | Distributed STORM `O(d^(1/2)(nT)^(-1/3))` | slopes `-0.457` to `-0.370` across `n=2,4,8` | VERIFIED |
-| 5 | Two compressed-Lion rates with a `dn^(-1/2)` floor | complete two-term ratio `0.149–1.015` for both schedules | VERIFIED |
-| 6 | Bidirectional VR compression `O(d^(1/4)T^(-1/4))` in ℓ1 | valid ratio grows as `T^(0.25027)` | FALSIFIED |
+| 5 | Two compressed-Lion rates with a `dn^(-1/2)` floor | exact periodic fixed point satisfies every listed assumption while both displayed right-hand sides vanish | FALSIFIED_AS_WRITTEN |
+| 6 | Bidirectional VR compression `O(d^(1/4)T^(-1/4))` in ℓ1 | valid ratio grows as `T^(0.25027)` under `d=T^6` | FALSIFIED_AS_WRITTEN |
 
 These are theorem-faithful synthetic and analytic checks, not a large neural-network benchmark. That distinction matters: the claims themselves are convergence theorems over smooth stochastic objectives, so fidelity is determined by their assumptions, quantity, schedules, and quantifiers—not model size.
 
@@ -32,8 +32,8 @@ These are theorem-faithful synthetic and analytic checks, not a large neural-net
 The fixed entrypoint first preserves the original six toy outputs as regression controls. It then executes four fail-closed stages:
 
 1. verify the committed evidence hashes and required files;
-2. audit theorem anchors, assumptions, exact exponents, and the Claim 6 construction;
-3. regenerate 1,776 stochastic seed rows and refit all rates;
+2. audit theorem anchors, assumptions, exact exponents, and the Claim 5/6 constructions;
+3. regenerate 1,776 stochastic seed rows and refit the Claims 1–4 rates;
 4. combine both routes into only `VERIFIED`, `FALSIFIED`, or `BLOCKED`.
 
 The consequential change is in the quantity being measured. The old code compared final objective gaps. The new code measures the exact theorem quantity—time-average true-gradient ℓ1 norm—while stochastic gradients are used only by the optimizer.
@@ -51,7 +51,7 @@ Every accepted result must also survive a checker that independently regroups ra
 
 ## Scaling experiment
 
-The centralized grids use dimensions `16, 64, 256` and horizons `256–4096`. Distributed grids use dimensions `32, 128`, nodes `2, 4, 8`, and horizons `256–2048`. Sixteen deterministic seed lanes are used per configuration for Claims 1–4; Claim 5 uses twelve. In total the verifier regenerates 1,776 seed-level rows over 102 configurations.
+The centralized grids use dimensions `16, 64, 256` and horizons `256–4096`. Distributed grids use dimensions `32, 128`, nodes `2, 4, 8`, and horizons `256–2048`. Sixteen deterministic seed lanes are used per configuration for Claims 1–4; Claim 5’s empirical route uses twelve, but its final verdict is determined by the exact counterexample. In total the verifier regenerates 1,776 seed-level rows over 102 configurations.
 
 The objective family is periodic and therefore explicitly noncoercive: `f(2πk·1)=0` for arbitrarily large integers `k`. It is globally lower bounded and smooth. The stochastic oracle is unbiased Rademacher noise with certified variance `0.0625`.
 
@@ -104,10 +104,10 @@ After dividing by the claimed `d^(1/4)T^(-1/4)` rate, the ratio is at least `0.5
 - **Environment:** Python `3.12.11`, NumPy `2.3.1`, locked by `uv.lock`
 - **Compute:** local Apple CPU, 8 logical CPUs; no GPU; no Hugging Face upgrade
 - **Strongest run:** `2b1820c4-3447-41f7-8dc7-a5ad276b7590`, 1m00s
-- **Winning branch:** [`orx/durable-cumulative-evidence-pack`](https://github.com/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/tree/orx/durable-cumulative-evidence-pack), commit `73fd93bec91c54f5a1bb4ca0d83c6757d0d2fddb`
+- **Durable evidence branch:** [`research/durable-evidence`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/research/durable-evidence), historical commit `73fd93bec91c54f5a1bb4ca0d83c6757d0d2fddb`
 - **Raw evidence:** [`.openresearch/artifacts/`](../../.openresearch/artifacts/)
 - **Command provenance:** [`command-ledger.md`](command-ledger.md)
 
-The finite experiments cannot prove universal theorems alone; that is why Claims 1–5 require both their exact proof-rate audit and empirical scaling route. The study does not establish downstream neural-network quality. Claim 6’s falsification is limited to the rate as written in ℓ1; an appropriately weakened ℓ2 statement may remain valid.
+The finite experiments cannot prove universal theorems alone; Claims 1–4 are therefore reported as scoped evidence rather than newly proved theorems. The study does not establish downstream neural-network quality. Claim 5 is falsified as written because its displayed assumptions omit an initial-condition restriction used later in the proof. Claim 6 is falsified as written because the displayed `ℓ1` rate is not supported by the source’s `ℓ2` derivation. The repaired Theorem 5 and an appropriately normed Claim 6 statement remain open.
 
-The live judge has not evaluated this revision. The honest forecast is 10–12/12, with 12/12 the best-supported possible score—not an earned score.
+The live judge has not evaluated this revision. The earlier judge result remains 6/12, and no score increase is claimed.

@@ -1,42 +1,94 @@
-# Lion convergence claims — rigorous reproduction
+# ICML 2026 reproduction: Lion optimizer convergence
 
-[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/blob/master/notebooks/lion_claims.py)
+[![Open in marimo](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/MachineLearning-Nerd/icml26-lion-optimizer-convergence/blob/main/notebooks/lion_claims.py)
 
-This repository reproduces all six scored claims from [Convergence Analysis of the Lion Optimizer in Centralized and Distributed Settings](https://arxiv.org/abs/2508.12327) (OpenReview `32NvV5zixD`). The previous judged revision earned **6/12** because it only checked convergence on a noisy `d=10` quadratic. The new evidence audits the exact theorem contracts, measures every stated assumption, fits the claimed exponents over dimensions, horizons, nodes, schedules, and deterministic seeds, and runs independent and deliberately corrupted negative controls.
+This repository audits *Convergence Analysis of the Lion Optimizer in Centralized and Distributed Settings* by Wei Jiang and Lijun Zhang. It checks the paper’s six scored convergence claims against their stated theorem quantities, assumptions, schedules, source statements, and explicit counterexamples.
 
-**Assessment, not a judge result:** Claims 1–5 are `VERIFIED`; Claim 6 is `FALSIFIED` as written by an assumption-satisfying counterexample to its stated ℓ1 rate. This supports a conservative **10–12/12 forecast** and a best-supported possible **12/12 forecast**. The live score remains **6/12** until a judge evaluates a future approved Space revision.
+## Paper and status
 
-The paper predicts horizon exponents `-1/4`, `-1/3`, `-1/4`, and `-1/3` for Claims 1–4. Across the tested theorem-faithful grids, observed fitted slopes were `[-0.288,-0.283]`, `[-0.386,-0.379]`, `[-0.265,-0.254]`, and `[-0.457,-0.370]`, respectively. Claim 5's complete two-term normalized ratio stayed in `[0.149,1.015]`. Claim 6's counterexample ratio grew with fitted exponent `+0.25027`, matching the derived `T^(1/4)` divergence.
+- Paper: [arXiv:2508.12327](https://arxiv.org/abs/2508.12327) · [HTML source](https://arxiv.org/html/2508.12327)
+- OpenReview: [32NvV5zixD](https://openreview.net/forum?id=32NvV5zixD)
+- Authors: Wei Jiang and Lijun Zhang
+- Source audited: arXiv v1, SHA-256 `cca5c0649acd36faff8eb63857d25811b009c6ad9ffa4b8810ae65e27b625688`
+- Evidence status: **MIXED_RESULTS** — Claims 1–4 are verified within the finite/source-audit scope; Claims 5–6 are falsified as written.
+- Evidence release gate: **PASSED**. Strict universal paper-claim gate: **NOT_READY**.
+- Historical judged result: **6/12** on the earlier `d=10` baseline. No score increase is claimed; an external rejudgment is pending.
 
-The agreed compute was one local Apple CPU (`8` logical CPUs); no GPU and no Hugging Face cpu-upgrade were used. The evidence is theorem-faithful synthetic and analytic evidence, not a deep-learning application benchmark.
+The evidence is theorem-faithful synthetic and analytic evidence, not a deep-learning application benchmark. It does not establish downstream model quality.
 
-- [Illustrated technical report](reports/lion-convergence-2026-07-23/report.md)
-- [Self-contained marimo tutorial](notebooks/lion_claims.py)
-- [Machine-readable final verdict](.openresearch/artifacts/final_verdict.json)
-- [Per-claim evidence](.openresearch/artifacts/)
+## Claim-by-claim evidence
 
-## Experiment log
+The measured quantity is the paper’s time-average true-gradient norm,
 
-The exact run command was fixed once and inherited unchanged:
+\[
+\frac{1}{T}\sum_{t=1}^{T}\mathbb{E}\left[\|\nabla f(x_t)\|_1\right].
+\]
 
-| Branch / experiment | Purpose or change | Exact run command | Assessment / outcome | Compute |
-| --- | --- | --- | --- | --- |
-| [`orx/frozen-judged-d-10-baseline`](https://github.com/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/tree/orx/frozen-judged-d-10-baseline) | Freeze and reproduce the judged toy checks | `uv run --frozen python repro/src/verify_lion.py` | Reproduced the six `d=10` toy outputs; retained only as regression control | local CPU, 20s |
-| [`orx/exact-theorem-contracts-and-proof-audit`](https://github.com/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/tree/orx/exact-theorem-contracts-and-proof-audit) | Exact source contracts and rate-substitution audit | `uv run --frozen python repro/src/verify_lion.py` | Claims 1–5 analytically supported; Claim 6 validly falsified | local CPU, 30s |
-| [`orx/multi-axis-stochastic-rate-scaling`](https://github.com/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/tree/orx/multi-axis-stochastic-rate-scaling) | 1,776-row stochastic scaling study | `uv run --frozen python repro/src/verify_lion.py` | Claims 1–5 empirically supported with measured assumptions | local CPU, 2m48s |
-| [`orx/cumulative-theorem-evidence-suite`](https://github.com/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/tree/orx/cumulative-theorem-evidence-suite) | Combine both routes and fail closed | `uv run --frozen python repro/src/verify_lion.py` | Claims 1–5 `VERIFIED`; Claim 6 `FALSIFIED` | local CPU, 40s |
-| [`orx/durable-cumulative-evidence-pack`](https://github.com/MachineLearning-Nerd/icml26-repro-32NvV5zixD-lion-convergence/tree/orx/durable-cumulative-evidence-pack) | Commit and verify the log-emitted evidence pack | `uv run --frozen python repro/src/verify_lion.py` | 135 hashes and all 1,776 rows verified before full regeneration | local CPU, 1m00s |
-| `master` | Public README, report, notebook, and release surface | Not run as an experiment (publication surface) | Presentation-only; evidence originates from the frozen experiment branches above | none |
+| Claim | Paper statement | How the result is produced | Evidence verdict and limitation |
+| --- | --- | --- | --- |
+| 1 | Centralized Lion: `O(d^(1/2) T^(-1/4))` | Theorem-source contract audit plus 1,776-row multi-axis stochastic scaling, independent proof/empirical checkers, and negative controls. | **VERIFIED_SCOPED**. Fitted slopes were `-0.288` to `-0.283`; finite scaling does not prove the universal theorem. |
+| 2 | STORM/variance-reduced Lion: `O(d^(1/2) T^(-1/3))` | Same two-route audit using the paper’s variance-reduced schedule and measured assumptions. | **VERIFIED_SCOPED**. Fitted slopes were `-0.386` to `-0.379`; finite scaling remains evidence, not a proof. |
+| 3 | Distributed Lion: `O(d^(1/2)(nT)^(-1/4))` | Exact rate substitution plus distributed experiments over nodes `n=2,4,8`, dimensions, horizons, and deterministic seeds. | **VERIFIED_SCOPED**. Fitted slopes were `-0.265` to `-0.254`; only the tested theorem contract and grid are covered. |
+| 4 | Distributed variance-reduced Lion: `O(d^(1/2)(nT)^(-1/3))` | Exact contract audit plus distributed variance-reduced scaling and assumption diagnostics. | **VERIFIED_SCOPED**. Fitted slopes were `-0.457` to `-0.370`; no claim is made about neural-network training. |
+| 5 | Sign-compressed Lion: two rates with a `d n^(-1/2)` floor. | An exact deterministic periodic fixed-point family and an independent checker test every listed Theorem 5 assumption. | **FALSIFIED_AS_WRITTEN**. The theorem omits `\|x_1\|_\infty \le \eta`, although Appendix F uses it. Adding that missing condition may repair the statement; this repository does not prove the repaired theorem. |
+| 6 | Bidirectional variance-reduced sign compression: `O(d^(1/4)T^(-1/4))` in `\ell_1`. | A dimension-growing periodic family with `d=T^6`, plus an independent proof checker and negative control. | **FALSIFIED_AS_WRITTEN**. The source derives an `\ell_2` bound but states an `\ell_1` rate; the counterexample ratio grows as `T^(1/4)`. A weaker `\ell_2` statement remains open. |
 
-## Reproduce
+Authoritative machine-readable results are in [`final_verdict.json`](.openresearch/artifacts/final_verdict.json) and the per-claim directories under [`.openresearch/artifacts/`](.openresearch/artifacts/). The root [`outputs/verdict.json`](outputs/verdict.json) is retained as a historical compatibility output and is not the release verdict.
+
+## Reproduce and verify
 
 ```bash
 uv sync --frozen
+
+# Cheap integrity check for the committed evidence pack.
+uv run --frozen python repro/src/committed_evidence_check.py
+
+# Validate the additive release candidate.
+uv run --frozen python repro/src/release_validation.py
+
+# Historical full experiment entrypoint; regenerates the original regression surface.
 uv run --frozen python repro/src/verify_lion.py
 ```
 
-The verifier exits nonzero if a claim contract, assumption check, independent checker, negative control, evidence hash, or cumulative verdict fails. Python `3.12.11` and NumPy `2.3.1` are locked in `uv.lock`.
+The locked environment is Python `3.12.11` with NumPy `2.3.1`. The completed campaign used one local Apple CPU with 8 logical CPUs, no GPU, and no Hugging Face CPU upgrade. See [`outputs/README.md`](outputs/README.md) before interpreting generated root outputs.
 
-## Original repository note
+## Branch guide
 
-Repro — Convergence Analysis of the Lion Optimizer. OpenReview `32NvV5zixD`. arXiv `2508.12327`. Six claims / 12 possible points.
+The final branch names describe the work rather than the original OpenResearch experiment identifiers.
+
+| Final branch | Purpose | Evidence/status |
+| --- | --- | --- |
+| [`main`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/main) | Public documentation and release surface | This README, report, source manifest, gate metadata, notebook, and release candidate. |
+| [`baseline/judged-d10`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/baseline/judged-d10) | Frozen reproduction of the earlier judged `d=10` checks | Historical regression control; explains the original 6/12 result. |
+| [`research/exact-theorem-contracts`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/research/exact-theorem-contracts) | Source-anchor, assumption, schedule, and rate audit | Produces the exact proof-side contracts and the Claim 5/6 audit inputs. |
+| [`research/multi-axis-rate-scaling`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/research/multi-axis-rate-scaling) | Multi-axis stochastic scaling | Produces the 1,776 raw rows, fitted exponents, and measured assumption diagnostics. |
+| [`research/cumulative-evidence`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/research/cumulative-evidence) | Combine proof and empirical routes | Fails closed unless all required routes, negative controls, and verdict contracts pass. |
+| [`research/durable-evidence`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/research/durable-evidence) | Persist hashes and cumulative evidence | Durable evidence pack used by the final release audit. |
+| [`release/space-candidate`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/release/space-candidate) | Historical protected Space publication candidate | Retains the additive Space package and its awaiting-judge metadata. |
+
+The old `orx/*` and `master` names are documented in [`BRANCH_AUDIT.md`](BRANCH_AUDIT.md) for provenance only. They are not part of the final public branch vocabulary.
+
+## Repository map
+
+- [`repro/src/`](repro/src/) — Lion implementation, source-contract audit, scaling experiment, exact counterexamples, and integrity checks.
+- [`.openresearch/artifacts/`](.openresearch/artifacts/) — immutable per-claim methods, source audits, raw results, checker outputs, limitations, and verdicts.
+- [`reports/lion-convergence-2026-07-23/`](reports/lion-convergence-2026-07-23/) — technical report, figures, and command provenance.
+- [`notebooks/lion_claims.py`](notebooks/lion_claims.py) — self-contained marimo reading surface; it displays committed evidence and does not rerun the campaign when opened.
+- [`release/`](release/) — additive Space candidate manifests and validation tooling.
+- [`.trackio/logbook/`](.trackio/logbook/) — experiment narrative, updated to match the authoritative verdict vector.
+
+## Citation
+
+```bibtex
+@article{jiang2025lion,
+  title   = {Convergence Analysis of the Lion Optimizer in Centralized and Distributed Settings},
+  author  = {Jiang, Wei and Zhang, Lijun},
+  journal = {arXiv preprint arXiv:2508.12327},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2508.12327}
+}
+```
+
+## Thank you
+
+Thank you to Wei Jiang and Lijun Zhang for making the Lion convergence claims, assumptions, schedules, and proof structure available for independent study. This repository is an independent reproduction audit and is not affiliated with or endorsed by the paper’s authors.

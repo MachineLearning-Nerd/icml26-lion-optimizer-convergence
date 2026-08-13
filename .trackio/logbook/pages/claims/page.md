@@ -13,3 +13,11 @@
 4. Theorem 4 shows that adding variance reduction to distributed Lion improves the distributed rate to O(d^{1/2} (nT)^{-1/3}) (Theorem 4).
 5. Theorem 5 gives a communication-efficient Lion variant with unbiased sign compression achieving either O(d^{1/2} T^{-1/2} + d n^{-1/2}) or O(n^{1/2} T^{-1} + d n^{-1/2}) depending on the learning-rate choice (Theorem 5).
 6. Theorem 7 shows that combining bidirectional unbiased sign compression with variance reduction attains a communication-efficient rate of O(d^{1/4} T^{-1/4}), improving over the non-variance-reduced Theorem 6 rate (Theorem 7, Theorem 6).
+
+## Final evidence verdicts
+
+- Claims 1–4: `VERIFIED_SCOPED` — exact source-contract audit plus measured finite scaling.
+- Claim 5: `FALSIFIED_AS_WRITTEN` — the displayed theorem omits `||x1||_infinity <= eta`, although Appendix F uses it; an exact periodic fixed point satisfies every listed assumption.
+- Claim 6: `FALSIFIED_AS_WRITTEN` — the displayed claim is in `ell_1`, while the source derivation is `ell_2`; an exact `d=T^6` family makes the claimed-rate ratio diverge.
+
+See the committed per-claim evidence under `.openresearch/artifacts/` in the repository.

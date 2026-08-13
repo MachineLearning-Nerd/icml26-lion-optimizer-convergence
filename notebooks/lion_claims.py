@@ -16,12 +16,11 @@ def _(mo):
         r"""
 # Lion convergence claims: an evidence-first tutorial
 
-**Five claims were verified; one was falsified as written.** This notebook
+**Four claims were verified within scope; two were falsified as written.** This notebook
 embeds the completed evidence, so opening it does not rerun the 1,776-row
 experiment.
 
-The live judge score remains **6/12**. A best-supported **12/12** is a
-forecast, not an earned score.
+The earlier judge score remains **6/12**. This repository makes no score-increase claim.
 """
     )
     return
@@ -34,7 +33,7 @@ def _():
         {"claim": 2, "paper": -1 / 3, "observed": (-0.386, -0.379), "verdict": "VERIFIED"},
         {"claim": 3, "paper": -0.25, "observed": (-0.265, -0.254), "verdict": "VERIFIED"},
         {"claim": 4, "paper": -1 / 3, "observed": (-0.457, -0.370), "verdict": "VERIFIED"},
-        {"claim": 5, "paper": None, "observed": None, "verdict": "VERIFIED"},
+        {"claim": 5, "paper": None, "observed": None, "detail": "missing ||x1||∞ condition", "verdict": "FALSIFIED"},
         {"claim": 6, "paper": -0.25, "observed": (0.25027, 0.25027), "verdict": "FALSIFIED"},
     ]
     return (claims,)
@@ -45,7 +44,7 @@ def _(claims, mo):
     rows = "\n".join(
         f"| {row['claim']} | {row['verdict']} | "
         + (f"{row['paper']:.3f} | {row['observed'][0]:.3f}…{row['observed'][1]:.3f} |"
-           if row["observed"] is not None else "two-term | ratio 0.149…1.015 |")
+           if row["observed"] is not None else f"n/a | {row['detail']} |")
         for row in claims
     )
     mo.md(
@@ -133,10 +132,12 @@ uv sync --frozen
 uv run --frozen python repro/src/verify_lion.py
 ```
 
-The fixed command checks committed hashes, regenerates every seed row,
-reruns independent checkers and corrupt-evidence negative controls, and
-exits nonzero unless the cumulative verdict vector is exactly five
-`VERIFIED` results followed by one `FALSIFIED` result.
+        The fixed command checks committed hashes, regenerates every seed row,
+        reruns independent checkers and corrupt-evidence negative controls, and
+        exits nonzero unless the cumulative verdict vector is exactly four
+        `VERIFIED` results followed by two `FALSIFIED` results. Claims 5 and 6
+        are falsified as written; see the report for the missing initial
+        condition and the ℓ1/ℓ2 mismatch.
 
 Compute used: local Apple CPU, 8 logical CPUs; no GPU and no Hugging Face
 upgrade. See the repository report for source anchors, limitations, and

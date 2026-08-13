@@ -170,7 +170,7 @@ VERDICT SUMMARY
   [PASS] c5_sign_compressed
   [PASS] c6_bidirectional_vr
 
-  6/6 claims verified.
+  Historical toy regression: 6/6 checks passed. This is not the authoritative paper-claim verdict.
   wrote outputs/verdict.json
 
 ````

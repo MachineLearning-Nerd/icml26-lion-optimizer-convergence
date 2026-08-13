@@ -1,13 +1,56 @@
 {
-  "paper": "32NvV5zixD",
-  "tests_passed": true,
-  "publication_gate_passed": true,
-  "claims_verified": 5,
-  "claims_falsified": 1,
-  "claims_total": 6,
-  "arxiv": "2508.12327",
-  "publication_status": "awaiting_judge",
-  "hf_revision": "b608880d55fda7410254110361b368172a0917f8",
-  "live_judged_score": "6/12",
-  "score_increase_claimed": false
+  "schema": "icml2026-reproduction-publication-gate-v2",
+  "owner": "MachineLearning-Nerd",
+  "original_name": "icml26-repro-32NvV5zixD-lion-convergence",
+  "target_name": "icml26-lion-optimizer-convergence",
+  "target_default_branch": "main",
+  "target_branch_count": 7,
+  "paper": {
+    "title": "Convergence Analysis of the Lion Optimizer in Centralized and Distributed Settings",
+    "arxiv": "2508.12327v1",
+    "openreview": "32NvV5zixD",
+    "authors": ["Wei Jiang", "Lijun Zhang"],
+    "source_url": "https://export.arxiv.org/e-print/2508.12327",
+    "source_sha256": "cca5c0649acd36faff8eb63857d25811b009c6ad9ffa4b8810ae65e27b625688"
+  },
+  "evidence_gate": {
+    "passed": true,
+    "overall_status": "MIXED_RESULTS",
+    "strict_universal_claim_gate": "NOT_READY",
+    "claims_total": 6,
+    "claims_verified_scoped": 4,
+    "claims_falsified_as_written": 2,
+    "claim_verdicts": [
+      "VERIFIED_SCOPED",
+      "VERIFIED_SCOPED",
+      "VERIFIED_SCOPED",
+      "VERIFIED_SCOPED",
+      "FALSIFIED_AS_WRITTEN_MISSING_INITIAL_CONDITION",
+      "FALSIFIED_AS_WRITTEN_L1_RATE"
+    ],
+    "authoritative_artifact": ".openresearch/artifacts/final_verdict.json",
+    "integrity_command": "uv run --frozen python repro/src/committed_evidence_check.py",
+    "experiment_command": "uv run --frozen python repro/src/verify_lion.py",
+    "runtime": {
+      "python": "3.12.11",
+      "numpy": "2.3.1",
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "cpu_count": 8
+    }
+  },
+  "historical_publication": {
+    "space_id": "DineshAI/32NvV5zixD",
+    "previous_judged_revision": "18c02b05d9b22408040b48f039a35274c1b06d6a",
+    "published_revision": "b608880d55fda7410254110361b368172a0917f8",
+    "publication_status": "awaiting_judge",
+    "live_judged_score": "6/12",
+    "score_increase_claimed": false
+  },
+  "branch_cleanup": {
+    "status": "PLANNED",
+    "identity": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>",
+    "legacy_refs_to_remove": ["master", "orx/*"],
+    "mapping_document": "BRANCH_AUDIT.md",
+    "old_refs_absent": false
+  }
 }

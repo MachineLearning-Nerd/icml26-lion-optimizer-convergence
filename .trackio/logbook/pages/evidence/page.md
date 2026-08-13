@@ -1,51 +1,25 @@
 # Evidence
 
-
 ---
 <!-- trackio-cell
-{"type": "markdown", "id": "cell_ce1f7396ee0f", "created_at": "2026-07-21T15:14:44+00:00", "title": "Verification output (last 40 lines)"}
+{"type": "markdown", "id": "cell_ce1f7396ee0f", "created_at": "2026-07-21T15:14:44+00:00", "title": "Evidence and verdict provenance"}
 -->
-## Verification output (last 40 lines)
+## Evidence and verdict provenance
 
-```
-  bounded (True), decreasing (True) -> PASS
+The original logbook output recorded a six-claim `d=10` toy regression. That output remains in [`outputs/`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/main/outputs) as historical compatibility data; its `6/6` line is not the current paper-claim verdict.
 
-==============================================================================
-CLAIM 2 (Theorem 2): STORM-Lion O(d^{1/2} T^{-1/3})
-==============================================================================
-  STORM gap vs T: [np.float64(11.7431), np.float64(0.1144), np.float64(0.1451)]; gap*T^(1/3)/d^0.5: [np.float64(21.7167), np.float64(0.3357), np.float64(0.676)]
-  bounded (True), >= as fast as vanilla (True) -> PASS
+The authoritative release evidence is the committed pack under [`.openresearch/artifacts/`](https://github.com/MachineLearning-Nerd/icml26-lion-optimizer-convergence/tree/main/.openresearch/artifacts):
 
-==============================================================================
-CLAIM 3 (Theorem 3): distributed Lion O(d^{1/2} (nT)^{-1/4})
-==============================================================================
-  distributed(n=4,T=800) gap=0.0534 < centralized(T=800) gap=0.1220 -> PASS
+| Evidence route | What it checks |
+| --- | --- |
+| Source-contract audit | The paper’s anchors, norms, assumptions, schedules, and rate substitutions |
+| Empirical scaling | 1,776 raw rows over 102 configurations, fitted exponents, and measured assumptions for Claims 1–5 |
+| Exact counterexamples | Theorem 5’s omitted initial-condition contract and Claim 6’s `ell_1`/`ell_2` mismatch |
+| Independent checkers | Re-grouping, counterexample, and proof-side checks |
+| Negative controls | Deliberately corrupted evidence must fail closed |
 
-==============================================================================
-CLAIM 4 (Theorem 4): distributed+VR improves over distributed
-==============================================================================
-  distributed+VR gap=0.0554 < distributed gap=0.0534 -> PASS
+The final vector is `VERIFIED, VERIFIED, VERIFIED, VERIFIED, FALSIFIED, FALSIFIED`. Run the cheap integrity check with:
 
-==============================================================================
-CLAIM 5 (Theorem 5): sign-compressed Lion converges
-==============================================================================
-  sign-compressed gap=0.0956 (< init level 11.3659) -> PASS
-
-==============================================================================
-CLAIM 6 (Theorem 7): bidirectional compression+VR converges
-==============================================================================
-  bidirectional+VR gap=0.1351 (< init level) -> PASS
-
-==============================================================================
-VERDICT SUMMARY
-==============================================================================
-  [PASS] c1_centralized
-  [PASS] c2_storm
-  [PASS] c3_distributed
-  [PASS] c4_distributed_vr
-  [PASS] c5_sign_compressed
-  [PASS] c6_bidirectional_vr
-
-  6/6 claims verified.
-  wrote outputs/verdict.json
+```bash
+uv run --frozen python repro/src/committed_evidence_check.py
 ```

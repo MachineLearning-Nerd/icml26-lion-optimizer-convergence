@@ -576,8 +576,10 @@ checker. Claim 6 additionally uses a constructive asymptotic counterexample.
                 "literal theorem is handled by the exact counterexample."
                 if claim == 5
                 else "Route A audits the stated proof and exact asymptotic contract; "
-                "Claims 1–5 remain analytically supported rather than final VERIFIED "
-                "until the independent empirical route is merged. Claim 6 is a "
+                "Claims 1–4 remain analytically supported rather than final VERIFIED "
+                "until the independent empirical route is merged. Claim 5 is "
+                "falsified as written because its displayed contract omits an "
+                "initial-point condition used by the proof. Claim 6 is a "
                 "statement-level falsification of the displayed l1 norm, not a claim "
                 "that the appendix's l2 result is false."
             ),
