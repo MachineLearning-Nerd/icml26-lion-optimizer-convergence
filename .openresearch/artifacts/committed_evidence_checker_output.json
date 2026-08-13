@@ -1,0 +1,16 @@
+{
+  "artifact_files_present": 142,
+  "manifest_entries_verified": 140,
+  "passed": true,
+  "raw_empirical_rows": 1776,
+  "run_command": "uv run --frozen python repro/src/verify_lion.py",
+  "schema": "lion-committed-evidence-check-v1",
+  "verdicts": [
+    "VERIFIED",
+    "VERIFIED",
+    "VERIFIED",
+    "VERIFIED",
+    "FALSIFIED",
+    "FALSIFIED"
+  ]
+}

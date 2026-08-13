@@ -1,0 +1,49 @@
+{
+  "future_logical_file_count": 168,
+  "intentionally_changed_existing_files": [
+    "evidence/claim_5/EVAL.md",
+    "evidence/claim_5/EVAL.proof.md",
+    "evidence/claim_5/final_verdict.json",
+    "evidence/claim_5/limitations.md",
+    "evidence/claim_5/limitations_proof.md",
+    "evidence/claim_5/method.md",
+    "evidence/claim_5/method_proof.md",
+    "evidence/claim_5/source_audit.md",
+    "evidence/final_verdict.json",
+    "logbook.json",
+    "pages/claim-1/page.md",
+    "pages/claim-2/page.md",
+    "pages/claim-3/page.md",
+    "pages/claim-4/page.md",
+    "pages/claim-5/page.md",
+    "pages/claim-6/page.md",
+    "pages/conclusion/page.md",
+    "pages/index.md",
+    "pages/overview/page.md",
+    "pages/rigorous-evidence/page.md"
+  ],
+  "logbook_pages_resolved": 13,
+  "passed": true,
+  "protected_file_count": 161,
+  "protected_file_set_is_subset": true,
+  "protected_revision": "b608880d55fda7410254110361b368172a0917f8",
+  "protected_text_hashes_preserved": 10,
+  "remote_preserved_binary_files": [
+    "trackio-logo-light.png",
+    "trackio-logo.png",
+    "trackio-wordmark-dark.png"
+  ],
+  "schema": "lion-protected-release-check-v1",
+  "secret_scan_passed": true,
+  "space_id": "DineshAI/32NvV5zixD",
+  "text_only_upload": true,
+  "upload_entries": 27,
+  "verdicts": [
+    "VERIFIED",
+    "VERIFIED",
+    "VERIFIED",
+    "VERIFIED",
+    "FALSIFIED",
+    "FALSIFIED"
+  ]
+}
