@@ -47,10 +47,10 @@
     "score_increase_claimed": false
   },
   "branch_cleanup": {
-    "status": "PLANNED",
+    "status": "VERIFIED",
     "identity": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>",
     "legacy_refs_to_remove": ["master", "orx/*"],
     "mapping_document": "BRANCH_AUDIT.md",
-    "old_refs_absent": false
+    "old_refs_absent": true
   }
 }
